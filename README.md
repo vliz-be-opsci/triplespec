@@ -1,4 +1,4 @@
-<img src="images/Gemini_Generated_Image.jpeg" align="right" width="64" alt="triplespec logo">
+<img src="images/favicon.jpeg" align="right" width="128" alt="triplespec logo">
 
 # triplespec
 
