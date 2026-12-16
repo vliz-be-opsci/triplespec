@@ -1,6 +1,4 @@
-<img src="images/favicon.jpeg" align="right" width="128" alt="triplespec logo">
-
-# triplespec
+<h1>triplespec <img src="images/favicon.jpeg" width="128" alt="triplespec logo" style="border-radius: 12px; vertical-align: middle;"></h1>
 
 Write each definition once, in Turtle, and publish it in a ReSpec document.
 `triplespec` is a small Python library and command-line tool for making an
