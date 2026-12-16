@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="generator" content="ReSpec 37.11.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<style>
+dfn{cursor:pointer}.dfn-panel{z-index:35;background:#fff;background:var(--indextable-hover-bg,#fff);color:var(--text,black);min-width:300px;max-width:500px;box-shadow:0 1em 3em -.4em #0000004d,0 0 1px 1px #0000000d;box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,#0000004d), 0 0 1px 1px var(--tocsidebar-shadow,#0000000d);border-radius:2px;margin-top:.6em;padding:.5em .75em;font-family:Helvetica Neue,sans-serif;font-size:small;position:absolute}.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}.dfn-panel:not(.docked)>.caret:before,.dfn-panel:not(.docked)>.caret:after{content:"";border:10px solid #0000;border-top:0;border-bottom-color:#fff;border-bottom-color:var(--indextable-hover-bg,#fff);position:absolute;top:0}.dfn-panel:not(.docked)>.caret:before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}.dfn-panel *{margin:0}.dfn-panel b{color:var(--text,#000);margin-top:.25em;display:block}.dfn-panel ul a[href]{color:var(--text,#333)}.dfn-panel>div{display:flex}.dfn-panel a.self-link{margin-right:auto;font-weight:700}.dfn-panel .marker{text-align:center;white-space:nowrap;color:#040b1c;border-radius:.2em;margin-left:.5em;padding:.1em;font-size:90%}.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}.dfn-panel .marker.idl-block,.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}.dfn-panel a:not(:hover){border-bottom:none!important;text-decoration:none!important}.dfn-panel a[href]:hover{border-bottom-width:1px}.dfn-panel ul{padding:0}.dfn-panel li{margin-left:1em}.dfn-panel.docked{left:.5em;top:unset;max-width:calc(100vw - 2.4em);max-height:30vh;margin:0 auto;position:fixed;bottom:2em;overflow:auto}.dfn-panel .dfn-panel-lt{padding:0;list-style:none}.dfn-panel .dfn-panel-lt code{-webkit-user-select:all;user-select:all}.dfn-panel .dfn-panel-copy-btn{font:inherit;color:inherit;cursor:pointer;text-align:start;background:0 0;border:0;align-items:center;gap:.25em;padding:0;display:inline-flex}.dfn-panel .dfn-panel-copy-btn svg{box-sizing:content-box;border:1px solid color-mix(in srgb, currentColor 30%, transparent);fill:currentColor;opacity:0;border-radius:.2em;width:auto;height:.85em;padding:0 .2em;display:block}.dfn-panel .dfn-panel-lt li:hover .dfn-panel-copy-btn svg,.dfn-panel .dfn-panel-copy-btn:focus svg{opacity:1}.dfn-panel .dfn-panel-copy-btn:hover svg{background:color-mix(in srgb, currentColor 15%, transparent)}.dfn-panel .dfn-panel-copy-btn:active svg{background:color-mix(in srgb, currentColor 30%, transparent);box-shadow:inset 0 1px 2px color-mix(in srgb, currentColor 50%, transparent)}.respec-visually-hidden{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}
+</style>
+
+
+<title>Sensor Deployment Ontology</title>
+
+<style id="respec-mainstyle">
+@keyframes pop{0%{transform:scale(1)}25%{opacity:.75;transform:scale(1.25)}to{transform:scale(1)}}a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}a.bibref{text-decoration:none}.respec-offending-element:target{animation:.25s ease-in-out pop}.respec-offending-element,a[href].respec-offending-element{-webkit-text-decoration:underline wavy red;text-decoration:underline wavy red}@supports not ((-webkit-text-decoration:red wavy underline) or (text-decoration:red wavy underline)){.respec-offending-element:not(pre){display:inline-block}.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}}#references :target{background:#eaf3ff;animation:.4s ease-in-out pop}@media (prefers-color-scheme:dark){#references :target{background:#eaf3ff26}}body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:#eaf3ff26}cite .bibref{font-style:italic}a[href].orcid{padding-left:4px;padding-right:4px}a[href].orcid>svg{margin-bottom:-2px}ul.tof,ol.tof{list-style:none}.caption{margin-top:.5em;font-style:italic}#issue-summary>ul{column-count:2}#issue-summary li{list-style:none}details.respec-tests-details{vertical-align:top;margin-left:1em;display:inline-block}details.respec-tests-details>*{padding-right:2em}details.respec-tests-details[open]{z-index:999999;background-color:#fff;border:thin solid #cad3e2;border-radius:.3em;padding-bottom:.5em;position:absolute}details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;margin-bottom:1em;padding-left:1em;line-height:2em}details.respec-tests-details>ul{width:100%;margin-top:-.3em}details.respec-tests-details>li{padding-left:1em}.self-link:hover{opacity:1;background-color:#0000;text-decoration:none}aside.example .marker>a.self-link{color:inherit}.header-wrapper{align-items:baseline;display:flex}:is(h2,h3,h4,h5,h6):not(:where(#toc>h2,#abstract>h2,#sotd>h2,.head>h2)):has(+a.self-link){position:relative;left:-.5em}:is(h2,h3,h4,h5,h6):not(:where(#toc h2))+a.self-link{color:inherit;opacity:.8;order:-1;font-size:1rem;text-decoration:none;position:relative;left:-1.1em}:is(h2,h3,h4,h5,h6)+a.self-link:before{content:"§"}:is(h2,h3)+a.self-link{top:-.2em}:is(h2,h3)+a.self-link:before{color:var(--heading-text)}@media (max-width:767px){dd{margin-left:0}}#back-to-top{text-align:end}#back-to-top a{box-sizing:border-box;text-align:center;padding-block:.5em;padding-inline:1em;min-width:44px;min-height:44px;padding-block:max(.5em,22px - .5lh);text-decoration:none;display:inline-block}@media print{.removeOnSave,#back-to-top{display:none}}head:not(:has(meta[name=color-scheme][content~=dark]))+body{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body:has(input[name=color-scheme][value=light]:checked){--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body:has(input[name=color-scheme][value=dark]:checked){--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}
+</style>
+
+
+<meta name="color-scheme" content="light">
+<meta name="description" content="TODO: abstract.">
+<style>
+var:hover{cursor:pointer;text-decoration:underline}var.respec-hl{color:var(--color,#000);background-color:var(--bg-color);box-shadow:0 0 0px 2px var(--bg-color)}@media (prefers-color-scheme:dark){var.respec-hl{filter:saturate(.9)brightness(.9)}}var.respec-hl-c1{--bg-color:#f4d200}var.respec-hl-c2{--bg-color:#ff87a2}var.respec-hl-c3{--bg-color:#96e885}var.respec-hl-c4{--bg-color:#3eeed2}var.respec-hl-c5{--bg-color:#eacfb6}var.respec-hl-c6{--bg-color:#82ddff}var.respec-hl-c7{--bg-color:#ffbcf2}@media print{var.respec-hl{color:#000;box-shadow:unset;background:0 0}}
+</style>
+<style>
+var[data-type]{position:relative}var[data-type]:before,var[data-type]:after{opacity:0;pointer-events:none;transition:opacity .4s;position:absolute;top:-6px;left:50%}var[data-type]:before{content:"";border:6px solid #0000;border-top:4px solid #222;border-bottom-width:0;transform:translate(-50%)}var[data-type]:after{content:attr(data-type);text-align:center;color:#daca88;text-indent:0;background:#222;border-radius:3px;padding:6px;font-family:Dank Mono,Fira Code,monospace;font-style:normal;font-weight:400;transform:translate(-50%)translateY(-100%)}var[data-type]:hover:after,var[data-type]:hover:before{opacity:1}
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "specStatus": "base",
+  "editors": [
+    {
+      "name": "TODO"
+    }
+  ],
+  "publishISODate": "2026-12-16T00:00:00.000Z",
+  "generatedSubtitle": "16 December 2026"
+}</script>
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/base.css">
+<link rel="stylesheet" href="https://www.w3.org/StyleSheets/TR/2021/dark.css" disabled=""></head>
+<body class="h-entry informative"><div class="head">
+    
+    <h1 id="title" class="title">Sensor Deployment Ontology</h1> 
+    <p id="w3c-state"> <time class="dt-published" datetime="2026-12-16">16 December 2026</time></p>
+    <details open="">
+      <summary>More details about this document</summary>
+      <dl>
+        
+        <dt>Latest published version:</dt><dd>
+                  none
+                </dd>
+        
+        
+        
+        
+        
+        
+        
+        <dt>
+                  Editor:
+                </dt><dd class="editor p-author h-card vcard">
+    <span class="p-name fn">TODO</span>
+  </dd>
+        
+        
+        
+        
+        
+      </dl>
+    </details>
+    
+    
+    <p class="copyright">
+    <a href="https://www.w3.org/policies/#copyright">Copyright</a>
+    ©
+    2026
+    
+    <a href="https://www.w3.org/">World Wide Web Consortium</a>.
+    <abbr title="World Wide Web Consortium">W3C</abbr><sup>®</sup>
+    <a href="https://www.w3.org/policies/#Legal_Disclaimer">liability</a>,
+    <a href="https://www.w3.org/policies/#W3C_Trademarks">trademark</a> and
+    <a rel="license" href="https://www.w3.org/copyright/software-license-2023/" title="W3C Software and Document Notice and License">permissive document license</a> rules apply.
+  </p>
+    <hr title="Separator for header">
+  </div>
+<section id="abstract" class="introductory"><h2>Abstract</h2><p>TODO: abstract.</p></section>
+<section id="sotd" class="introductory"><h2>Status of This Document</h2><p>
+      This document is merely a <abbr title="World Wide Web Consortium">W3C</abbr>-internal
+       document. It has no official standing
+      of any kind and does not represent consensus of the <abbr title="World Wide Web Consortium">W3C</abbr> Membership.
+    </p><p>TODO: status.</p></section><nav id="toc"><h2 class="introductory" id="table-of-contents">Table of Contents</h2><ol class="toc"><li class="tocline"><a class="tocxref" href="#abstract">Abstract</a></li><li class="tocline"><a class="tocxref" href="#sotd">Status of This Document</a></li><li class="tocline"><a class="tocxref" href="#classes"><bdi class="secno">1. </bdi>Classes</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#Calibration"><bdi class="secno">1.1 </bdi><span>:Calibration</span></a></li><li class="tocline"><a class="tocxref" href="#Deployment"><bdi class="secno">1.2 </bdi><span>:Deployment</span></a></li><li class="tocline"><a class="tocxref" href="#SensorPlatform"><bdi class="secno">1.3 </bdi><span>:SensorPlatform</span></a></li></ol></li><li class="tocline"><a class="tocxref" href="#object-properties"><bdi class="secno">2. </bdi>Object properties</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#hasCalibration"><bdi class="secno">2.1 </bdi><span>:hasCalibration</span></a></li><li class="tocline"><a class="tocxref" href="#hostedOn"><bdi class="secno">2.2 </bdi><span>:hostedOn</span></a></li></ol></li><li class="tocline"><a class="tocxref" href="#datatype-properties"><bdi class="secno">3. </bdi>Datatype properties</a><ol class="toc"><li class="tocline"><a class="tocxref" href="#accuracyPercentage"><bdi class="secno">3.1 </bdi><span>:accuracyPercentage</span></a></li><li class="tocline"><a class="tocxref" href="#calibrationDate"><bdi class="secno">3.2 </bdi><span>:calibrationDate</span></a></li></ol></li></ol></nav>
+<section id="classes"><div class="header-wrapper"><h2 id="x1-classes"><bdi class="secno">1. </bdi>Classes</h2><a class="self-link" href="#classes" aria-label="Permalink for Section 1."></a></div>
+
+<section id="Calibration"><div class="header-wrapper"><h3 id="x1-1-calibration"><bdi class="secno">1.1 </bdi><dfn id="dfn-calibration" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;:Calibration&quot;, but nothing links to it. This is usually a spec bug!">:Calibration</dfn></h3><a class="self-link" href="#Calibration" aria-label="Permalink for Section 1.1"></a></div>
+
+<div data-rdf="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Calibration"><dl><dt>IRI</dt><dd><code>https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Calibration</code></dd><dt>Label</dt><dd>Calibration</dd><dt>Definition</dt><dd>A documented verification or adjustment of sensor measurement accuracy.</dd><dt>Type</dt><dd><a href="http://www.w3.org/2002/07/owl#Class">owl:Class</a></dd></dl></div>
+</section>
+<section id="Deployment"><div class="header-wrapper"><h3 id="x1-2-deployment"><bdi class="secno">1.2 </bdi><dfn id="dfn-deployment" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;:Deployment&quot;, but nothing links to it. This is usually a spec bug!">:Deployment</dfn></h3><a class="self-link" href="#Deployment" aria-label="Permalink for Section 1.2"></a></div>
+
+<div data-rdf="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Deployment"><dl><dt>IRI</dt><dd><code>https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Deployment</code></dd><dt>Label</dt><dd>Deployment</dd><dt>Definition</dt><dd>The operational placement of a sensor on a platform over a defined period.</dd><dt>Type</dt><dd><a href="http://www.w3.org/2002/07/owl#Class">owl:Class</a></dd></dl></div>
+</section>
+<section id="SensorPlatform"><div class="header-wrapper"><h3 id="x1-3-sensorplatform"><bdi class="secno">1.3 </bdi><dfn id="dfn-sensorplatform" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;:SensorPlatform&quot;, but nothing links to it. This is usually a spec bug!">:SensorPlatform</dfn></h3><a class="self-link" href="#SensorPlatform" aria-label="Permalink for Section 1.3"></a></div>
+
+<div data-rdf="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#SensorPlatform"><dl><dt>IRI</dt><dd><code>https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#SensorPlatform</code></dd><dt>Label</dt><dd>Sensor Platform</dd><dt>Definition</dt><dd>A physical or virtual structure that hosts one or more sensors during deployment.</dd><dt>Type</dt><dd><a href="http://www.w3.org/2002/07/owl#Class">owl:Class</a></dd></dl></div>
+</section>
+</section>
+<section id="object-properties"><div class="header-wrapper"><h2 id="x2-object-properties"><bdi class="secno">2. </bdi>Object properties</h2><a class="self-link" href="#object-properties" aria-label="Permalink for Section 2."></a></div>
+
+<section id="hasCalibration"><div class="header-wrapper"><h3 id="x2-1-hascalibration"><bdi class="secno">2.1 </bdi><dfn id="dfn-hascalibration" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;:hasCalibration&quot;, but nothing links to it. This is usually a spec bug!">:hasCalibration</dfn></h3><a class="self-link" href="#hasCalibration" aria-label="Permalink for Section 2.1"></a></div>
+
+<div data-rdf="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#hasCalibration"><dl><dt>IRI</dt><dd><code>https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#hasCalibration</code></dd><dt>Label</dt><dd>has calibration</dd><dt>Definition</dt><dd>Relates a deployment to a calibration record performed for that deployment.</dd><dt>Type</dt><dd><a href="http://www.w3.org/2002/07/owl#ObjectProperty">owl:ObjectProperty</a></dd><dt>Domain</dt><dd><a href="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Deployment">:Deployment</a></dd><dt>Range</dt><dd><a href="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Calibration">:Calibration</a></dd></dl></div>
+</section>
+<section id="hostedOn"><div class="header-wrapper"><h3 id="x2-2-hostedon"><bdi class="secno">2.2 </bdi><dfn id="dfn-hostedon" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;:hostedOn&quot;, but nothing links to it. This is usually a spec bug!">:hostedOn</dfn></h3><a class="self-link" href="#hostedOn" aria-label="Permalink for Section 2.2"></a></div>
+
+<div data-rdf="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#hostedOn"><dl><dt>IRI</dt><dd><code>https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#hostedOn</code></dd><dt>Label</dt><dd>hosted on</dd><dt>Definition</dt><dd>Relates a deployment to the sensor platform hosting the instrument.</dd><dt>Type</dt><dd><a href="http://www.w3.org/2002/07/owl#ObjectProperty">owl:ObjectProperty</a></dd><dt>Domain</dt><dd><a href="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Deployment">:Deployment</a></dd><dt>Range</dt><dd><a href="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#SensorPlatform">:SensorPlatform</a></dd></dl></div>
+</section>
+</section>
+<section id="datatype-properties"><div class="header-wrapper"><h2 id="x3-datatype-properties"><bdi class="secno">3. </bdi>Datatype properties</h2><a class="self-link" href="#datatype-properties" aria-label="Permalink for Section 3."></a></div>
+
+<section id="accuracyPercentage"><div class="header-wrapper"><h3 id="x3-1-accuracypercentage"><bdi class="secno">3.1 </bdi><dfn id="dfn-accuracypercentage" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;:accuracyPercentage&quot;, but nothing links to it. This is usually a spec bug!">:accuracyPercentage</dfn></h3><a class="self-link" href="#accuracyPercentage" aria-label="Permalink for Section 3.1"></a></div>
+
+<div data-rdf="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#accuracyPercentage"><dl><dt>IRI</dt><dd><code>https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#accuracyPercentage</code></dd><dt>Label</dt><dd>accuracy percentage</dd><dt>Definition</dt><dd>The nominal accuracy percentage established by calibration.</dd><dt>Type</dt><dd><a href="http://www.w3.org/2002/07/owl#DatatypeProperty">owl:DatatypeProperty</a></dd><dt>Domain</dt><dd><a href="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Calibration">:Calibration</a></dd><dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#double">xsd:double</a></dd></dl></div>
+</section>
+<section id="calibrationDate"><div class="header-wrapper"><h3 id="x3-2-calibrationdate"><bdi class="secno">3.2 </bdi><dfn id="dfn-calibrationdate" tabindex="0" aria-haspopup="dialog" data-dfn-type="dfn" class="respec-offending-element" title="Found definition for &quot;:calibrationDate&quot;, but nothing links to it. This is usually a spec bug!">:calibrationDate</dfn></h3><a class="self-link" href="#calibrationDate" aria-label="Permalink for Section 3.2"></a></div>
+
+<div data-rdf="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#calibrationDate"><dl><dt>IRI</dt><dd><code>https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#calibrationDate</code></dd><dt>Label</dt><dd>calibration date</dd><dt>Definition</dt><dd>The calendar date when a calibration procedure was completed.</dd><dt>Type</dt><dd><a href="http://www.w3.org/2002/07/owl#DatatypeProperty">owl:DatatypeProperty</a></dd><dt>Domain</dt><dd><a href="https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#Calibration">:Calibration</a></dd><dt>Range</dt><dd><a href="http://www.w3.org/2001/XMLSchema#date">xsd:date</a></dd></dl></div>
+</section>
+</section>
+
+
+<p id="back-to-top">
+    <a href="#title"><span aria-hidden="true">↑</span> Back to Top</a>
+  </p><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-calibration" aria-label="Details for definition: :Calibration">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-calibration" aria-label="Permalink for definition: :Calibration. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-deployment" aria-label="Details for definition: :Deployment">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-deployment" aria-label="Permalink for definition: :Deployment. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-sensorplatform" aria-label="Details for definition: :SensorPlatform">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-sensorplatform" aria-label="Permalink for definition: :SensorPlatform. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-hascalibration" aria-label="Details for definition: :hasCalibration">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-hascalibration" aria-label="Permalink for definition: :hasCalibration. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-hostedon" aria-label="Details for definition: :hostedOn">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-hostedon" aria-label="Permalink for definition: :hostedOn. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-accuracypercentage" aria-label="Details for definition: :accuracyPercentage">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-accuracypercentage" aria-label="Permalink for definition: :accuracyPercentage. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><div class="dfn-panel" hidden="" role="dialog" aria-modal="true" id="dfn-panel-for-dfn-calibrationdate" aria-label="Details for definition: :calibrationDate">
+      <span class="caret"></span>
+      <div>
+        <a class="self-link" href="#dfn-calibrationdate" aria-label="Permalink for definition: :calibrationDate. Activate to close this dialog.">Permalink</a>
+         
+        
+      </div>
+      <p><b>Referenced in:</b></p>
+      <ul class="dfn-panel-refs">
+      <li>Not referenced in this document.</li>
+    </ul> 
+    </div><script id="respec-highlight-vars">(()=>{document.respec?document.respec.ready.then(e):e();function e(){document.querySelectorAll(`var`).forEach(e=>e.addEventListener(`click`,t))}function t(e){e.stopPropagation();let t=e.target,o=i(t);o.length&&document.body.addEventListener(`click`,()=>{let e=r(t);o.forEach(t=>a(t,e)),[...n.keys()].forEach(e=>n.set(e,!0))},{once:!0})}let n=new Map([[`respec-hl-c1`,!0],[`respec-hl-c2`,!0],[`respec-hl-c3`,!0],[`respec-hl-c4`,!0],[`respec-hl-c5`,!0],[`respec-hl-c6`,!0],[`respec-hl-c7`,!0]]);function r(e){let{value:t}=e.classList,r=/respec-hl-\w+/,i=r.test(t)&&t.match(r);return i?i[0]:n.get(`respec-hl-c1`)===!0?`respec-hl-c1`:[...n.keys()].find(e=>n.get(e))||`respec-hl-c1`}function i(e){let t=s(e.textContent),i=e.closest(`.algorithm, section`);if(!i)return[];let c=r(e),l=[...i.querySelectorAll(`var`)].filter(e=>s(e.textContent)===t&&e.closest(`.algorithm, section`)===i),u=l[0].classList.contains(`respec-hl`);return n.set(c,u),u?(l.forEach(e=>a(e,c)),[]):(l.forEach(e=>o(e,c)),l)}function a(e,t){e.classList.remove(`respec-hl`,t),e.classList.length||e.removeAttribute(`class`)}function o(e,t){e.classList.add(`respec-hl`,t)}function s(e){return e.trim().replace(/\s+/g,` `)}})();</script><script id="respec-dfn-panel">(()=>{document.respec?document.respec.ready.then(e):e();function e(){let e=t();document.body.addEventListener(`keydown`,e),document.body.addEventListener(`click`,e),c()}function t(){let e=null;return t=>{let{target:a,type:o}=t;if(!(!(a instanceof HTMLElement)||o===`keydown`&&t.key!==`Enter`))switch(r(t)){case`show`:{s(e);let r=a.closest(`dfn, .index-term`);if(!r?.id||(e=document.getElementById(`dfn-panel-for-${r.id}`),!e))break;let o=n(t);i(r,e,o);break}case`dock`:e&&(e.style.left=``,e.style.top=``,e.classList.add(`docked`));break;case`hide`:s(e),e=null}}}function n(e){let t=e.target.getBoundingClientRect();return e instanceof MouseEvent&&e.clientX>=t.left&&e.clientY>=t.top?{x:e.clientX,y:e.clientY}:{x:t.x+t.width/2,y:t.y+t.height}}function r(e){let t=e.target,n=!!t.closest(`a`);return t.closest(`dfn:not([data-cite]), .index-term`)?n?`none`:`show`:t.closest(`.dfn-panel`)?t.closest(`.dfn-panel-copy-btn`)?`none`:n?t.classList.contains(`self-link`)?`hide`:`dock`:t.closest(`.dfn-panel`).classList.contains(`docked`)?`hide`:`none`:document.querySelector(`.dfn-panel:not([hidden])`)?`hide`:`none`}function i(e,t,{x:n,y:r}){t.hidden=!1;let i=e.getClientRects(),o=0,s=1/0;for(let e of i){let{top:t,bottom:n}=e,i=Math.abs((t+n)/2-r);i<s&&(s=i,o=t)}let c=window.scrollY+o+i[0].height,l=n-20;t.style.left=`${l}px`,t.style.top=`${c}px`;let u=t.getBoundingClientRect(),d=Math.min(window.innerWidth,window.screen.width);if(u.right>d){let e=Math.max(20,n+20-u.width),r=l-e;t.style.left=`${e}px`;let i=t.querySelector(`.caret`);i&&(i.style.left=`${r}px`)}a(t,e)}function a(e,t){let n=e.querySelectorAll(`a[href], button:not([disabled])`);if(!n.length)return;n.item(0).focus();let r=o(n,e,t);e.addEventListener(`keydown`,r);let i=new MutationObserver(t=>{let[n]=t;n.target.hidden&&(e.removeEventListener(`keydown`,r),i.disconnect())});i.observe(e,{attributes:!0,attributeFilter:[`hidden`]})}function o(e,t,n){let r=e.length-1;return i=>{switch(i.key){case`Tab`:{i.preventDefault();let t=[...e].indexOf(document.activeElement);t+=i.shiftKey?-1:1,t<0?t=r:t>r&&(t=0),e.item(t).focus();break}case`Enter`:i.target instanceof HTMLElement&&i.target.closest(`a[href]`)&&s(t);break;case`Escape`:s(t),n.focus();return}}}function s(e){e&&(e.hidden=!0,e.classList.remove(`docked`))}function c(){document.body.addEventListener(`click`,e=>{let t=e.target,n=t instanceof Element&&t.closest(`.dfn-panel-copy-btn`);if(!n)return;let r=n.querySelector(`code`)?.textContent;r&&navigator.clipboard?.writeText(r).then(()=>n.ariaNotify?.(`Copied`),()=>{})})}})();</script><script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script></body></html>

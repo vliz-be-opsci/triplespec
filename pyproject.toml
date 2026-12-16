@@ -1,0 +1,33 @@
+[project]
+name = "triplespec"
+version = "0.0.1"
+description = "Inject vocabulary definitions into ReSpec HTML."
+readme = "README.md"
+authors = [
+    { name = "Gertjan Bisschop", email = "gertjanbisschop@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = ["click>=8.1", "rdflib>=7.0"]
+
+[project.scripts]
+triplespec = "triplespec.cli:cli"
+triplespec-skeleton = "triplespec.cli:skeleton"
+triplespec-render = "triplespec.cli:render"
+
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.11"]
+
+[build-system]
+requires = ["uv_build>=0.12.9,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: exercises the real ReSpec static HTML exporter"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

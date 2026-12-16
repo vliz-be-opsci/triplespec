@@ -1,0 +1,65 @@
+@prefix : <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/cedricdcc/my-ontologies/sensor-ontology> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    dct:title "Sensor Deployment Ontology"@en ;
+    dct:description "A minimal OWL 2 test ontology describing sensor platforms, deployments, and calibrations."@en ;
+    dct:created "2026-12-14"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:creator <https://github.com/cedricdcc> ;
+    dct:conformsTo <https://w3id.org/mod/profile/owl-ontology> .
+
+### Classes ###
+
+:SensorPlatform a owl:Class ;
+    rdfs:label "Sensor Platform"@en ;
+    rdfs:comment "A physical or virtual structure that hosts one or more sensors during deployment."@en ;
+    rdfs:isDefinedBy <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology> .
+
+:Deployment a owl:Class ;
+    rdfs:label "Deployment"@en ;
+    rdfs:comment "The operational placement of a sensor on a platform over a defined period."@en ;
+    rdfs:isDefinedBy <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology> .
+
+:Calibration a owl:Class ;
+    rdfs:label "Calibration"@en ;
+    rdfs:comment "A documented verification or adjustment of sensor measurement accuracy."@en ;
+    rdfs:isDefinedBy <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology> .
+
+### Object Properties ###
+
+:hostedOn a owl:ObjectProperty ;
+    rdfs:label "hosted on"@en ;
+    rdfs:comment "Relates a deployment to the sensor platform hosting the instrument."@en ;
+    rdfs:domain :Deployment ;
+    rdfs:range :SensorPlatform ;
+    rdfs:isDefinedBy <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology> .
+
+:hasCalibration a owl:ObjectProperty ;
+    rdfs:label "has calibration"@en ;
+    rdfs:comment "Relates a deployment to a calibration record performed for that deployment."@en ;
+    rdfs:domain :Deployment ;
+    rdfs:range :Calibration ;
+    rdfs:isDefinedBy <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology> .
+
+### Datatype Properties ###
+
+:calibrationDate a owl:DatatypeProperty ;
+    rdfs:label "calibration date"@en ;
+    rdfs:comment "The calendar date when a calibration procedure was completed."@en ;
+    rdfs:domain :Calibration ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology> .
+
+:accuracyPercentage a owl:DatatypeProperty ;
+    rdfs:label "accuracy percentage"@en ;
+    rdfs:comment "The nominal accuracy percentage established by calibration."@en ;
+    rdfs:domain :Calibration ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://w3id.org/cedricdcc/my-ontologies/sensor-ontology> .
